@@ -30,7 +30,7 @@ def test_plugins_flag_selects_plugins(two_plugin_bundle: Path, fake_home: Path, 
     prefix = tmp_path / "root"
     assert main(["install", "--agent", "claude-code", "--prefix", str(prefix), "--yes",
                  "--plugins", "rf-core,rf-web,rf-example"]) == 0
-    assert _skills(prefix) == {"rf-language", "rf-bdd", "rf-setup", "rf-python-library", "rf-browser", "rf-selenium",
+    assert _skills(prefix) == {"rf-language", "rf-bdd", "rf-setup", "rf-python-library", "rf-run-digest", "rf-browser", "rf-selenium",
                                "rf-example"}
 
 
