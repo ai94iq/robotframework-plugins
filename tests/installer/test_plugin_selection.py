@@ -42,7 +42,7 @@ def test_default_skips_the_bundle_and_installs_every_content_plugin(
     (path,) = list(tmp_path.rglob("installed.json"))
     files = [f for ins in json.loads(path.read_text())["installations"] for f in ins["files"]]
     assert {f["plugin"] for f in files} == {"rf-core", "rf-web", "rf-api", "rf-mobile", "rf-desktop"}
-    assert len(_skills(prefix)) == 10
+    assert len(_skills(prefix)) == 11
 
 
 def test_removed_bundle_is_an_unknown_plugin(two_plugin_bundle: Path, fake_home: Path, tmp_path: Path,
